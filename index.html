@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171dff">
+  <meta name="description" content="KINFIELD is a climate-aware skincare concept built around adaptable, everyday rituals." />
+  <title>KINFIELD - Skin, in its element</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #161b39;
+      --blue: #2428fa;
+      --blue-deep: #171dff;
+      --lime: #d9ff54;
+      --coral: #ff755a;
+      --lilac: #c8bdff;
+      --paper: #f4f4ec;
+      --white: #fffefa;
+      --line: rgba(22, 27, 57, .18);
+      --body: "DM Sans", "Segoe UI", sans-serif;
+      --display: "Instrument Serif", Georgia, serif;
+      --gutter: clamp(1.1rem, 4vw, 4.5rem);
+      --ease: cubic-bezier(.22,.78,.24,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--lime); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    .announcement { min-height: 2.45rem; display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .35rem 1rem; background: var(--lime); color: var(--ink); text-align: center; font-size: .76rem; font-weight: 700; letter-spacing: .055em; }
+    .announcement .sun { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border: 1px solid currentColor; border-radius: 50%; font-size: .7rem; }
+    .site-header { position: sticky; top: 0; z-index: 20; min-height: 5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: .75rem var(--gutter); background: rgba(244,244,236,.92); border-bottom: 1px solid rgba(22,27,57,.1); backdrop-filter: blur(18px); }
+    .brand { justify-self: start; display: inline-flex; align-items: baseline; gap: .45rem; font-weight: 700; letter-spacing: .09em; font-size: 1.05rem; }
+    .brand-mark { color: var(--blue); font: italic 1.8rem/1 var(--display); letter-spacing: -.07em; }
+    .brand small { font-size: .56rem; font-weight: 600; letter-spacing: .16em; opacity: .65; }
+    .main-nav { display: flex; align-items: center; gap: clamp(1.1rem, 2.8vw, 2.8rem); font-size: .82rem; font-weight: 600; }
+    .main-nav a, .nav-actions a { position: relative; }
+    .main-nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: -.5rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+    .main-nav a:hover::after, .main-nav a:focus-visible::after { transform: scaleX(1); }
+    .nav-actions { justify-self: end; display: flex; align-items: center; gap: 1.2rem; font-size: .8rem; }
+    .bag-button, .menu-toggle { border: 0; background: transparent; cursor: pointer; padding: .4rem; }
+    .bag-button { display: flex; align-items: center; gap: .5rem; }
+    .bag-count { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 .25rem; border-radius: 2rem; background: var(--blue); color: white; font-size: .67rem; }
+    .menu-toggle { display: none; }
+    .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); min-height: min(47rem, calc(100svh - 7.5rem)); margin: 1.25rem var(--gutter) 0; overflow: hidden; background: var(--blue); color: white; border-radius: .3rem; }
+    .hero-copy { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 40rem; padding: clamp(2rem, 5vw, 5rem); overflow: hidden; }
+    .hero-copy::before, .hero-copy::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 1px solid rgba(217,255,84,.3); pointer-events: none; }
+    .hero-copy::before { width: 35rem; height: 35rem; right: -24rem; top: 4rem; animation: orbit 28s linear infinite; }
+    .hero-copy::after { width: 24rem; height: 24rem; right: -18rem; top: 9rem; animation: orbit 32s linear reverse infinite; }
+    .hero-topline, .eyebrow { display: flex; align-items: center; gap: .75rem; text-transform: uppercase; font-size: .68rem; letter-spacing: .17em; font-weight: 700; }
+    .hero-topline .line, .eyebrow .line { width: 2rem; height: 1px; background: currentColor; opacity: .7; }
+    .hero-title { max-width: 11ch; margin: 2.5rem 0 1.3rem; font: 400 clamp(3.65rem, 6vw, 7.35rem)/.9 var(--display); letter-spacing: -.045em; }
+    .hero-title em { color: var(--lime); font-weight: 400; }
+    .hero-desc { max-width: 27rem; margin: 0; color: rgba(255,255,255,.82); font-size: clamp(1rem, 1.3vw, 1.12rem); }
+    .hero-ctas { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .button { min-height: 3.25rem; display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.25rem; border: 1px solid transparent; border-radius: 0; background: var(--lime); color: var(--ink); font-size: .8rem; font-weight: 700; letter-spacing: .02em; cursor: pointer; transition: color .25s ease, background .25s ease, transform .3s var(--ease), border-color .25s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--white); }
+    .button--outline { border-color: rgba(255,255,255,.5); background: transparent; color: white; }
+    .button--outline:hover { border-color: var(--lime); background: var(--lime); color: var(--ink); }
+    .hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.28); color: rgba(255,255,255,.77); font-size: .72rem; }
+    .hero-foot strong { color: var(--lime); font-weight: 600; }
+    .hero-visual { position: relative; min-height: 40rem; overflow: hidden; background: var(--coral); }
+    .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; transform: scale(1.04); animation: image-enter 1.2s var(--ease) both; }
+    .hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(15,19,77,.03) 45%,rgba(15,19,77,.55)); pointer-events: none; }
+    .visual-caption { position: absolute; z-index: 1; left: 2rem; right: 2rem; bottom: 1.7rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; color: white; }
+    .visual-caption p { margin: 0; max-width: 14rem; font: 400 1.8rem/1 var(--display); }
+    .visual-caption small { text-transform: uppercase; font-size: .62rem; font-weight: 700; letter-spacing: .12em; }
+    .forecast-float { position: absolute; z-index: 2; top: 9%; left: 7%; width: 12.2rem; padding: 1rem; background: var(--lime); color: var(--ink); box-shadow: 0 1rem 3rem rgba(12,15,50,.16); transform: rotate(-4deg); animation: float 6s ease-in-out infinite; }
+    .forecast-float small { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .forecast-float strong { display: block; margin: .35rem 0; font: 400 1.8rem/1 var(--display); }
+    .forecast-float span { font-size: .72rem; }
+    .scroll-cue { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 600; }
+    .scroll-cue::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
+    .section { padding: clamp(5rem, 9vw, 9.5rem) var(--gutter); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; }
+    .section-head h2 { max-width: 12ch; margin: .9rem 0 0; font: 400 clamp(2.8rem, 5vw, 5.2rem)/.94 var(--display); letter-spacing: -.035em; }
+    .section-head h2 em { color: var(--blue); font-weight: 400; }
+    .section-head p { max-width: 24rem; margin: 0 0 .25rem; color: #55586a; font-size: .96rem; }
+    .eyebrow { color: var(--blue); font-size: .65rem; }
+    .forecast-section { background: var(--lime); }
+    .forecast-layout { display: grid; grid-template-columns: 1fr .82fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+    .forecast-title { max-width: 9ch; margin: 0 0 1.5rem; font: 400 clamp(3.2rem, 6.3vw, 6.8rem)/.88 var(--display); letter-spacing: -.04em; }
+    .forecast-title em { color: var(--blue); font-weight: 400; }
+    .forecast-intro { max-width: 25rem; color: rgba(22,27,57,.75); }
+    .condition-list { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+    .condition-button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid rgba(22,27,57,.32); border-radius: 99px; background: transparent; font-size: .78rem; font-weight: 600; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--ease); }
+    .condition-button:hover { transform: translateY(-2px); }
+    .condition-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--lime); }
+    .ritual-board { position: relative; min-height: 24rem; padding: clamp(1.5rem, 3vw, 2.75rem); background: var(--white); box-shadow: 1rem 1rem 0 rgba(23,29,255,.14); }
+    .board-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--line); text-transform: uppercase; font-size: .62rem; font-weight: 700; letter-spacing: .13em; }
+    .weather-symbol { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--coral); color: white; font-size: 1.15rem; transition: transform .45s var(--ease), background .35s; }
+    .board-state { margin: 1.5rem 0 .35rem; color: var(--blue); text-transform: uppercase; font-size: .63rem; font-weight: 700; letter-spacing: .14em; }
+    .board-title { min-height: 2.8rem; margin: 0; font: 400 clamp(1.8rem, 3.4vw, 2.8rem)/1 var(--display); }
+    .board-copy { min-height: 3.1rem; max-width: 26rem; margin: .8rem 0 1.4rem; color: #5b5e6e; font-size: .86rem; }
+    .routine-row { display: grid; grid-template-columns: 4.8rem 1fr auto; gap: .8rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--line); font-size: .8rem; }
+    .routine-row .step { color: var(--blue); font-size: .62rem; font-weight: 700; letter-spacing: .1em; }
+    .routine-row strong { font-weight: 600; }
+    .routine-row small { color: #757789; font-size: .68rem; }
+    .routine-row span:last-child { font-size: .7rem; }
+    .products-section { background: var(--paper); }
+    .product-note { display: flex; align-items: center; gap: .5rem; font-size: .75rem; font-weight: 600; }
+    .product-note::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--coral); }
+    .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+    .product-card { min-width: 0; }
+    .product-art { position: relative; min-height: clamp(17rem, 28vw, 27rem); display: grid; place-items: center; overflow: hidden; }
+    .product-card:nth-child(1) .product-art { background: #edb3ff; }
+    .product-card:nth-child(2) .product-art { background: #91c9ff; }
+    .product-card:nth-child(3) .product-art { background: var(--coral); }
+    .product-card:nth-child(4) .product-art { background: #a4ca7e; }
+    .product-art::before, .product-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
+    .product-art::before { width: 70%; aspect-ratio: 1; }
+    .product-art::after { width: 52%; aspect-ratio: 1; }
+    .product-index { position: absolute; top: 1rem; left: 1rem; font: 400 1.5rem/1 var(--display); }
+    .product-type { position: absolute; top: 1.15rem; right: 1rem; font-size: .57rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .product-object { position: relative; z-index: 1; width: 6rem; height: 13.5rem; border: 1px solid rgba(22,27,57,.55); border-radius: 1.2rem 1.2rem .65rem .65rem; background: rgba(255,254,250,.88); box-shadow: 1.1rem 1.2rem 2rem rgba(24,27,60,.16); transform: rotate(-7deg); transition: transform .55s var(--ease); }
+    .product-card:nth-child(even) .product-object { width: 7.3rem; height: 10.6rem; border-radius: .6rem; transform: rotate(6deg); }
+    .product-card:hover .product-object { transform: rotate(0) translateY(-.6rem); }
+    .product-object::before { content: ""; position: absolute; width: 2.2rem; height: 1.2rem; left: 50%; top: -1.15rem; transform: translateX(-50%); border: 1px solid rgba(22,27,57,.55); border-bottom: 0; border-radius: .25rem .25rem 0 0; background: var(--ink); }
+    .product-object::after { content: "KINFIELD"; position: absolute; left: .5rem; right: .5rem; top: 45%; padding: .45rem 0; border-block: 1px solid rgba(22,27,57,.2); color: var(--blue); text-align: center; font-size: .58rem; font-weight: 700; letter-spacing: .1em; }
+    .product-object--tube { width: 5rem; height: 14rem; border-radius: .8rem 1.1rem 1.3rem 1.3rem; transform: rotate(7deg); }
+    .product-object--jar { width: 8rem; height: 6.8rem; border-radius: 1.1rem; transform: rotate(-4deg); }
+    .product-object--jar::before { top: -.65rem; width: 8rem; height: .75rem; border: 1px solid rgba(22,27,57,.55); border-radius: .25rem; }
+    .product-details { display: flex; justify-content: space-between; gap: .7rem; margin-top: .95rem; }
+    .product-details h3 { margin: 0; font: 400 1.45rem/1.1 var(--display); }
+    .product-details p { margin: .3rem 0 0; color: #676979; font-size: .73rem; }
+    .price { padding-top: .15rem; white-space: nowrap; font-size: .75rem; font-weight: 600; }
+    .product-buy { width: 100%; min-height: 2.75rem; display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding: .65rem .1rem; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; font-size: .76rem; font-weight: 600; text-align: left; cursor: pointer; transition: border-color .25s, color .25s; }
+    .product-buy:hover { border-color: var(--blue); color: var(--blue); }
+    .product-buy span:last-child { transition: transform .25s; }
+    .product-buy:hover span:last-child { transform: translateX(.3rem); }
+    .manifesto { display: grid; grid-template-columns: 1fr 1fr; min-height: 36rem; background: var(--ink); color: white; }
+    .manifesto-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
+    .manifesto h2 { max-width: 10ch; margin: 1.2rem 0; font: 400 clamp(3rem, 5.5vw, 6rem)/.92 var(--display); letter-spacing: -.03em; }
+    .manifesto h2 em { color: var(--lime); font-weight: 400; }
+    .manifesto-copy p { max-width: 27rem; color: rgba(255,255,255,.73); }
+    .manifesto-art { position: relative; display: grid; place-items: center; min-height: 36rem; overflow: hidden; background: var(--blue); }
+    .manifesto-art::before, .manifesto-art::after { content: ""; position: absolute; width: min(36vw,30rem); aspect-ratio: 1; border: 1px solid rgba(217,255,84,.56); border-radius: 50%; animation: orbit 30s linear infinite; }
+    .manifesto-art::after { width: min(26vw,22rem); animation-direction: reverse; }
+    .orbit-label { position: absolute; top: 14%; right: 9%; display: flex; align-items: center; gap: .6rem; color: var(--lime); text-transform: uppercase; font-size: .62rem; letter-spacing: .12em; }
+    .orbit-label::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 .35rem rgba(255,117,90,.16); }
+    .manifesto-bottle { position: relative; z-index: 1; width: 9.5rem; height: 21rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(22,27,57,.7); border-radius: 1.3rem 1.3rem .8rem .8rem; background: var(--lime); color: var(--ink); box-shadow: 1.6rem 1.4rem 0 rgba(11,15,80,.23); transform: rotate(-9deg); transition: transform .7s var(--ease); }
+    .manifesto-art:hover .manifesto-bottle { transform: rotate(0) scale(1.03); }
+    .manifesto-bottle::before { content: ""; position: absolute; top: -2rem; width: 3rem; height: 2rem; border: 1px solid rgba(22,27,57,.7); border-bottom: 0; border-radius: .4rem .4rem 0 0; background: var(--coral); }
+    .manifesto-bottle span { font: 400 1.4rem/1 var(--display); }
+    .manifesto-bottle small { margin-top: .5rem; font-size: .55rem; letter-spacing: .18em; }
+    .manifesto-bottle i { margin-top: 2rem; font: italic 3.5rem/1 var(--display); }
+    .ritual-section { background: var(--lilac); }
+    .ritual-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 8vw, 8rem); align-items: start; }
+    .ritual-copy h2 { margin: .9rem 0 1.2rem; font: 400 clamp(3rem, 5.3vw, 5.8rem)/.9 var(--display); letter-spacing: -.035em; }
+    .ritual-copy p { max-width: 25rem; color: rgba(22,27,57,.75); }
+    .stepper { border-top: 1px solid rgba(22,27,57,.36); }
+    .step-button { width: 100%; display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: center; gap: 1rem; padding: 1.4rem 0; border: 0; border-bottom: 1px solid rgba(22,27,57,.36); background: transparent; text-align: left; cursor: pointer; }
+    .step-num { color: var(--blue); font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
+    .step-button strong { font: 400 clamp(1.7rem, 3.2vw, 2.7rem)/1 var(--display); }
+    .step-button .plus { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border: 1px solid rgba(22,27,57,.45); border-radius: 50%; font-size: 1rem; transition: transform .3s var(--ease), background .3s; }
+    .step-button[aria-expanded="true"] .plus { transform: rotate(45deg); background: var(--lime); }
+    .step-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+    .step-content > div { overflow: hidden; }
+    .step-content p { max-width: 28rem; margin: 0 0 1.2rem 4.5rem; color: rgba(22,27,57,.75); font-size: .89rem; }
+    .step-button[aria-expanded="true"] + .step-content { grid-template-rows: 1fr; }
+    .closing { padding: clamp(5rem, 9vw, 9rem) var(--gutter); background: var(--coral); color: var(--ink); }
+    .closing-inner { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+    .closing h2 { max-width: 10ch; margin: 1rem 0 0; font: 400 clamp(3.6rem, 7vw, 7.7rem)/.84 var(--display); letter-spacing: -.045em; }
+    .closing .button { background: var(--ink); color: white; }
+    .closing .button:hover { background: white; color: var(--ink); }
+    .site-footer { padding: 2rem var(--gutter) 1.5rem; background: var(--ink); color: white; }
+    .footer-top { display: flex; justify-content: space-between; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .footer-wordmark { font: 400 clamp(3.5rem, 9vw, 8rem)/.8 var(--display); letter-spacing: -.055em; }
+    .footer-side { max-width: 21rem; color: rgba(255,255,255,.7); font-size: .8rem; }
+    .footer-links { display: flex; gap: 1.2rem; margin-top: .9rem; color: white; font-size: .75rem; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; color: rgba(255,255,255,.5); font-size: .64rem; }
+    .toast { position: fixed; z-index: 50; right: 1.2rem; bottom: 1.2rem; width: min(23rem, calc(100vw - 2.4rem)); padding: 1rem 1.15rem; background: var(--lime); color: var(--ink); box-shadow: 0 .8rem 2rem rgba(13,16,48,.2); font-size: .82rem; font-weight: 600; transform: translateY(150%); opacity: 0; transition: transform .4s var(--ease), opacity .3s; }
+    .toast.is-visible { transform: translateY(0); opacity: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes image-enter { from { clip-path: inset(0 0 0 100%); transform: scale(1.12); } to { clip-path: inset(0); transform: scale(1.04); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-.55rem) rotate(-2deg); } }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr 1fr; }
+      .hero-copy, .hero-visual { min-height: 39rem; }
+      .hero-title { font-size: clamp(3.2rem,7vw,5.5rem); }
+      .forecast-layout { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .product-grid { grid-template-columns: repeat(2,1fr); row-gap: 2.4rem; }
+    }
+    @media (max-width: 700px) {
+      .site-header { min-height: 4.4rem; grid-template-columns: 1fr auto auto; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .menu-toggle { grid-column: 2; grid-row: 1; display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; }
+      .menu-lines, .menu-lines::before, .menu-lines::after { display: block; width: 1.25rem; height: 1px; background: var(--ink); content: ""; }
+      .menu-lines { position: relative; }
+      .menu-lines::before { position: absolute; top: -.4rem; }
+      .menu-lines::after { position: absolute; top: .4rem; }
+      .main-nav { position: absolute; top: 100%; inset-inline: 0; display: grid; gap: 0; padding: 0 var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .35s var(--ease), padding .35s, visibility .35s; }
+      .main-nav.is-open { max-height: 16rem; padding-block: .7rem 1.1rem; visibility: visible; }
+      .main-nav a { padding: .8rem 0; border-top: 1px solid var(--line); }
+      .main-nav a::after { display: none; }
+      .nav-actions { grid-column: 3; grid-row: 1; gap: .45rem; }
+      .nav-actions .search-link { display: none; }
+      .bag-button { gap: .3rem; font-size: .72rem; }
+      .hero { grid-template-columns: 1fr; min-height: 0; margin-top: .7rem; border-radius: .15rem; }
+      .hero-copy { min-height: 34rem; padding: 2rem 1.5rem 1.5rem; }
+      .hero-title { max-width: 9ch; margin-top: 2.3rem; font-size: clamp(4rem,15vw,6rem); }
+      .hero-desc { max-width: 23rem; }
+      .hero-foot { margin-top: 3rem; }
+      .hero-visual { min-height: 30rem; }
+      .forecast-float { top: 7%; left: 5%; width: 10.6rem; }
+      .forecast-section { padding-block: 5.3rem; }
+      .section-head { display: block; margin-bottom: 2rem; }
+      .section-head p { margin-top: 1rem; }
+      .forecast-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .forecast-title { max-width: 8ch; font-size: clamp(3.7rem, 14vw, 5.8rem); }
+      .ritual-board { min-height: 22rem; box-shadow: .55rem .55rem 0 rgba(23,29,255,.14); }
+      .product-grid { gap: 1.5rem .75rem; }
+      .product-art { min-height: clamp(15rem, 62vw, 23rem); }
+      .product-object { transform: scale(.88) rotate(-7deg); }
+      .product-card:nth-child(even) .product-object { transform: scale(.86) rotate(6deg); }
+      .product-details { display: block; }
+      .price { display: block; margin-top: .35rem; }
+      .manifesto { grid-template-columns: 1fr; }
+      .manifesto-copy { padding: 5rem var(--gutter); }
+      .manifesto-art { min-height: 29rem; }
+      .manifesto-art::before { width: 22rem; }
+      .manifesto-art::after { width: 17rem; }
+      .manifesto-bottle { transform: scale(.86) rotate(-9deg); }
+      .ritual-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .step-content p { margin-left: 3.5rem; }
+      .closing-inner { display: block; }
+      .closing .button { margin-top: 2rem; }
+      .footer-top, .footer-bottom { display: block; }
+      .footer-side { margin-top: 2rem; }
+      .footer-bottom span { display: block; margin-top: .6rem; }
+    }
+    @media (max-width: 380px) {
+      .brand small { display: none; }
+      .product-details h3 { font-size: 1.25rem; }
+      .condition-button { padding-inline: .75rem; font-size: .72rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div class="announcement"><span class="sun" aria-hidden="true">?</span> Good skin days, in every kind of weather <span aria-hidden="true">�</span> Free shipping over $60</div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="KINFIELD home"><span class="brand-mark">kinfield</span><small>SKIN, IN ITS ELEMENT</small></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span class="menu-lines" aria-hidden="true"></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#forecast">Your forecast</a><a href="#formulas">The formulas</a><a href="#ritual">A simple ritual</a>
+    </nav>
+    <div class="nav-actions"><a class="search-link" href="#forecast">Find your routine</a><button class="bag-button" type="button" aria-label="Demo bag, 0 items"><span>Bag</span><span class="bag-count" aria-live="polite">0</span></button></div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div>
+          <div class="hero-topline"><span class="line"></span> Everyday care, with a point of view</div>
+          <h1 class="hero-title" id="hero-title">Skin has a <em>forecast.</em> Meet it there.</h1>
+          <p class="hero-desc">A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.</p>
+          <div class="hero-ctas"><a class="button" href="#forecast">Find today's rhythm</a><a class="button button--outline" href="#formulas">Meet KINFIELD</a></div>
+        </div>
+        <div class="hero-foot"><span><strong>01 / 04</strong> - Make room for change</span><span class="scroll-cue">Explore the idea</span></div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1569007889977-42e2392850d7?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" width="1800" height="1200" alt="Portrait of a woman with deep brown skin in natural outdoor light" fetchpriority="high">
+        <div class="forecast-float"><small>Today's note</small><strong>Change is good.</strong><span>So is keeping it simple.</span></div>
+        <div class="visual-caption"><p>Care that moves with you.</p><small>Field note no. 01</small></div>
+      </div>
+    </section>
+
+    <section class="section forecast-section" id="forecast" aria-labelledby="forecast-title">
+      <div class="forecast-layout">
+        <div>
+          <div class="eyebrow"><span class="line"></span> Your skin, today</div>
+          <h2 class="forecast-title" id="forecast-title">The day sets the <em>pace.</em></h2>
+          <p class="forecast-intro">A quick, useful starting point. Choose the conditions around you and see a simple three-step ritual adapt. No quiz, no pressure, no twelve-step routine.</p>
+          <div class="condition-list" role="group" aria-label="Choose today's conditions">
+            <button class="condition-button" type="button" data-condition="dry" aria-pressed="true">Dry air</button>
+            <button class="condition-button" type="button" data-condition="humid" aria-pressed="false">Warm &amp; humid</button>
+            <button class="condition-button" type="button" data-condition="wind" aria-pressed="false">Cold wind</button>
+            <button class="condition-button" type="button" data-condition="city" aria-pressed="false">City day</button>
+          </div>
+        </div>
+        <div class="ritual-board" aria-live="polite" aria-atomic="true">
+          <div class="board-top"><span>Field note <span class="board-number">01</span></span><span class="weather-symbol" aria-hidden="true">?</span></div>
+          <div class="board-state">When the air feels dry</div>
+          <h3 class="board-title">Hold onto the soft.</h3>
+          <p class="board-copy">Keep the routine light, then give your last step a little more comfort.</p>
+          <div class="routine-row"><span class="step">STEP 01</span><strong>Cloudwash Cleanser</strong><small>Start fresh</small></div>
+          <div class="routine-row"><span class="step">STEP 02</span><strong>Raincheck Serum</strong><small>Add a layer</small></div>
+          <div class="routine-row"><span class="step">STEP 03</span><strong>Soft Shield Cream</strong><small>Finish gently</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="formulas" aria-labelledby="products-title">
+      <div class="section-head">
+        <div><div class="eyebrow"><span class="line"></span> Four formulas. Plenty of room.</div><h2 id="products-title">The forecast <em>kit.</em></h2></div>
+        <p>Keep what works within reach. Each product has a clear role, so you can add a step when the day calls for it and leave the rest on the shelf.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-art"><span class="product-index">01</span><span class="product-type">Cleanse</span><div class="product-object" aria-hidden="true"></div></div>
+          <div class="product-details"><div><h3>Cloudwash</h3><p>A fresh start, no fuss.</p></div><span class="price">$24</span></div>
+          <button class="product-buy" type="button" data-product="Cloudwash Cleanser"><span>Add to demo bag</span><span aria-hidden="true">+</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-art"><span class="product-index">02</span><span class="product-type">Hydrate</span><div class="product-object product-object--tube" aria-hidden="true"></div></div>
+          <div class="product-details"><div><h3>Raincheck</h3><p>A little extra cushion.</p></div><span class="price">$32</span></div>
+          <button class="product-buy" type="button" data-product="Raincheck Serum"><span>Add to demo bag</span><span aria-hidden="true">+</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-art"><span class="product-index">03</span><span class="product-type">Comfort</span><div class="product-object product-object--jar" aria-hidden="true"></div></div>
+          <div class="product-details"><div><h3>Soft Shield</h3><p>A soft landing for skin.</p></div><span class="price">$38</span></div>
+          <button class="product-buy" type="button" data-product="Soft Shield Cream"><span>Add to demo bag</span><span aria-hidden="true">+</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-art"><span class="product-index">04</span><span class="product-type">Daylight</span><div class="product-object" aria-hidden="true"></div></div>
+          <div class="product-details"><div><h3>Daypart SPF</h3><p>Ready for the outside.</p></div><span class="price">$30</span></div>
+          <button class="product-buy" type="button" data-product="Daypart SPF"><span>Add to demo bag</span><span aria-hidden="true">+</span></button>
+        </article>
+      </div>
+      <p class="product-note" style="margin-top:1.35rem;color:#77798a">Illustrative products and prices for this concept storefront.</p>
+    </section>
+
+    <section class="manifesto" aria-labelledby="manifesto-title">
+      <div class="manifesto-copy">
+        <div class="eyebrow" style="color:var(--lime)"><span class="line"></span> A different kind of routine</div>
+        <h2 id="manifesto-title">Less chasing. More <em>noticing.</em></h2>
+        <p>Skincare often asks you to solve everything at once. KINFIELD starts smaller: notice the day, notice what feels good, then choose one next step. It's a calmer way to care for skin that changes with its surroundings.</p>
+        <a class="button" style="align-self:flex-start;margin-top:1rem" href="#ritual">See the simple ritual</a>
+      </div>
+      <div class="manifesto-art" aria-hidden="true"><span class="orbit-label">A little weather, a little care</span><div class="manifesto-bottle"><span>KINFIELD</span><small>SOFT SHIELD</small><i>03</i></div></div>
+    </section>
+
+    <section class="section ritual-section" id="ritual" aria-labelledby="ritual-title">
+      <div class="ritual-layout">
+        <div class="ritual-copy">
+          <div class="eyebrow"><span class="line"></span> Three steps, on your terms</div>
+          <h2 id="ritual-title">A ritual with <em>breathing room.</em></h2>
+          <p>Choose one step, or all three. Each has a reason to be here. Tap a step to see how the pieces fit together.</p>
+          <a class="button" style="margin-top:1rem;background:var(--blue);color:white" href="#forecast">Make my forecast</a>
+        </div>
+        <div class="stepper">
+          <button class="step-button" type="button" aria-expanded="true" aria-controls="step-one"><span class="step-num">01 / AM</span><strong>Cleanse, softly</strong><span class="plus" aria-hidden="true">+</span></button>
+          <div class="step-content" id="step-one"><div><p>Cloudwash is the first pass: a clean-feeling start when you want to rinse off the night or reset after the day.</p></div></div>
+          <button class="step-button" type="button" aria-expanded="false" aria-controls="step-two"><span class="step-num">02 / IF NEEDED</span><strong>Give skin a drink</strong><span class="plus" aria-hidden="true">+</span></button>
+          <div class="step-content" id="step-two"><div><p>Reach for Raincheck when your routine needs an extra layer. Skip it when your skin feels settled; the kit is made to flex.</p></div></div>
+          <button class="step-button" type="button" aria-expanded="false" aria-controls="step-three"><span class="step-num">03 / FINISH</span><strong>Close the loop</strong><span class="plus" aria-hidden="true">+</span></button>
+          <div class="step-content" id="step-three"><div><p>Soft Shield brings the ritual to a comfortable close. In the daytime, Daypart is the outside-facing final step.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="closing-inner"><div><div class="eyebrow"><span class="line"></span> Wherever the day takes you</div><h2 id="closing-title">Meet your skin where it is.</h2></div><a class="button" href="#forecast">Find today's rhythm</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-top"><div class="footer-wordmark">kinfield</div><div class="footer-side"><p>Care for changing days. A skincare concept built around simple rituals, thoughtful choices and the weather we live in.</p><div class="footer-links"><a href="#formulas">The formulas</a><a href="#ritual">Our approach</a><a href="#top">Back to top</a></div></div></div>
+    <div class="footer-bottom"><span>c 2026 KINFIELD - Concept storefront; products, prices and formulation details shown for design demonstration only.</span><span>Made for the in-between.</span></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const forecastData = {
+      dry: { note:"When the air feels dry", title:"Hold onto the soft.", copy:"Keep the routine light, then give your last step a little more comfort.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","Add a layer"],["STEP 03","Soft Shield Cream","Finish gently"]], symbol:"?", color:"#ff755a", num:"01" },
+      humid: { note:"When the day feels humid", title:"Keep it easy-breezy.", copy:"Choose a light layer and leave a little space in the routine.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","One light layer"],["STEP 03","Daypart SPF","Step outside"]], symbol:"", color:"#2428fa", num:"02" },
+      wind: { note:"When the wind turns cold", title:"Make room for comfort.", copy:"A gentle cleanse and a comfortable finish can be enough for today.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","Add a layer"],["STEP 03","Soft Shield Cream","Finish gently"]], symbol:"?", color:"#8c72e9", num:"03" },
+      city: { note:"When the day is all city", title:"Reset at your pace.", copy:"Keep your routine familiar from morning plans to evening wind-down.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Daypart SPF","Step outside"],["STEP 03","Soft Shield Cream","Close the day"]], symbol:"?", color:"#ff755a", num:"04" }
+    };
+    const board = document.querySelector('.ritual-board');
+    const buttons = [...document.querySelectorAll('.condition-button')];
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const data = forecastData[button.dataset.condition];
+      if (!data) return;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      board.querySelector('.board-number').textContent = data.num;
+      board.querySelector('.weather-symbol').textContent = data.symbol;
+      board.querySelector('.weather-symbol').style.background = data.color;
+      board.querySelector('.board-state').textContent = data.note;
+      board.querySelector('.board-title').textContent = data.title;
+      board.querySelector('.board-copy').textContent = data.copy;
+      board.querySelectorAll('.routine-row').forEach((row, index) => {
+        row.querySelector('.step').textContent = data.rows[index][0];
+        row.querySelector('strong').textContent = data.rows[index][1];
+        row.querySelector('small').textContent = data.rows[index][2];
+      });
+      board.querySelector('.weather-symbol').animate([{ transform:'rotate(-18deg) scale(.8)' },{ transform:'rotate(0) scale(1)' }], { duration:420, easing:'cubic-bezier(.22,.78,.24,1)' });
+    }));
+    const stepButtons = [...document.querySelectorAll('.step-button')];
+    stepButtons.forEach(button => button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+    }));
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.main-nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('is-open', !isOpen);
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open'); menuButton.setAttribute('aria-expanded','false'); menuButton.setAttribute('aria-label','Open navigation');
+    }));
+    let bagCount = 0;
+    let toastTimer;
+    const toast = document.querySelector('.toast');
+    document.querySelectorAll('.product-buy').forEach(button => button.addEventListener('click', () => {
+      bagCount += 1;
+      document.querySelector('.bag-count').textContent = bagCount;
+      document.querySelector('.bag-button').setAttribute('aria-label', `Demo bag, ${bagCount} ${bagCount === 1 ? 'item' : 'items'}`);
+      toast.textContent = `${button.dataset.product} added to your demo bag.`;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    }));
+  </script>
+</body>
+</html>
+
