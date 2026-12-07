@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171dff">
+  <meta name="theme-color" content="#f5f1e9">
   <meta name="description" content="KINFIELD is a climate-aware skincare concept built around adaptable, everyday rituals." />
   <title>KINFIELD - Skin, in its element</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,14 +12,14 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #161b39;
-      --blue: #2428fa;
-      --blue-deep: #171dff;
-      --lime: #d9ff54;
-      --coral: #ff755a;
-      --lilac: #c8bdff;
-      --paper: #f4f4ec;
-      --white: #fffefa;
+      --ink: #292a22;
+      --blue: #465b4d;
+      --blue-deep: #30483b;
+      --lime: #d8e1c9;
+      --coral: #c98268;
+      --lilac: #e9dfd0;
+      --paper: #f5f1e9;
+      --white: #fffdf8;
       --line: rgba(22, 27, 57, .18);
       --body: "DM Sans", "Segoe UI", sans-serif;
       --display: "Instrument Serif", Georgia, serif;
@@ -247,6 +247,85 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+
+    /* KINFIELD's hero: a warm editorial carousel, not a generic promo banner. */
+    .announcement { background: #e4e8db; color: var(--ink); }
+    .site-header { background: rgba(245,241,233,.94); border-color: rgba(41,42,34,.12); }
+    .brand-mark { color: var(--blue); }
+    .bag-count { background: var(--blue); }
+    .hero { position: relative; display: block; min-height: 0; margin: 1.15rem var(--gutter) 0; overflow: hidden; border-radius: 1.15rem; background: #ebe3d7; color: var(--ink); }
+    .hero-slide { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); min-height: clamp(34rem, min(72vh, 48rem), 48rem); }
+    .hero-copy { min-height: 0; justify-content: center; gap: 2rem; padding: clamp(2.2rem,5vw,5rem); background: #eee7dc; color: var(--ink); }
+    .hero-copy::before { width: 26rem; height: 26rem; right: -20rem; top: 10%; border-color: rgba(70,91,77,.12); }
+    .hero-copy::after { width: 18rem; height: 18rem; right: -14rem; top: 22%; border-color: rgba(70,91,77,.12); }
+    .hero-topline { color: var(--blue); }
+    .hero-topline .line { width: 1.5rem; }
+    .hero-title { max-width: 10ch; margin: 2rem 0 1.25rem; font-size: clamp(3.65rem,6.4vw,6.25rem); line-height: .91; letter-spacing: -.055em; }
+    .hero-title em { color: var(--coral); }
+    .hero-desc { max-width: 26rem; color: #5d5b52; font-size: clamp(.98rem,1.18vw,1.08rem); }
+    .hero-ctas { gap: 1.2rem; margin-top: 1.8rem; }
+    .hero .button { min-height: 3.2rem; padding: .9rem 1.35rem; border-radius: 99px; background: var(--blue); color: #fffdf8; }
+    .hero .button:hover { background: var(--blue-deep); color: white; }
+    .hero .button--outline { border-color: rgba(41,42,34,.34); background: transparent; color: var(--ink); }
+    .hero .button--outline:hover { border-color: var(--blue); background: var(--blue); color: white; }
+    .hero-foot { display: grid; grid-template-columns: 1fr auto; row-gap: .8rem; align-items: center; margin-top: 2.4rem; padding-top: 1rem; border-color: rgba(41,42,34,.18); color: #68665e; }
+    .hero-slide-label { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem; font-size: .7rem; }
+    .hero-controls { grid-column: 1; grid-row: 2; justify-self: start; }
+    .hero-foot .scroll-cue { grid-column: 2; grid-row: 2; color: var(--blue); }
+    .hero-foot strong { color: var(--blue); }
+    .hero-controls { display: flex; align-items: center; gap: .65rem; }
+    .hero-arrow, .hero-play { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 1px solid rgba(41,42,34,.26); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .25s,color .25s,border-color .25s,transform .25s; }
+    .hero-arrow:hover, .hero-play:hover { transform: translateY(-2px); border-color: var(--blue); background: var(--blue); color: white; }
+    .hero-arrow svg, .hero-play svg { width: 1rem; height: 1rem; }
+    .hero-pagination { display: flex; align-items: center; gap: .4rem; margin: 0 .25rem; }
+    .hero-dot { width: 2rem; height: .3rem; padding: 0; overflow: hidden; border: 0; border-radius: 5rem; background: rgba(41,42,34,.2); cursor: pointer; }
+    .hero-dot::after { content: ""; display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+    .hero-dot[aria-current="true"]::after { transform: scaleX(1); }
+    .hero-dot.is-timing[aria-current="true"]::after { transform: scaleX(0); animation: hero-progress 7s linear both; }
+    .hero-visual { min-height: 0; position: relative; overflow: hidden; background: #d9c6ad; }
+    .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; transform: scale(1.015); animation: hero-image-in .8s var(--ease) both; }
+    .hero-visual::after { background: linear-gradient(0deg,rgba(24,31,25,.35),transparent 42%); }
+    .visual-caption { left: 2rem; right: 2rem; bottom: 1.65rem; }
+    .visual-caption p { max-width: 18rem; font: 400 1.4rem/1.1 var(--body); letter-spacing: -.02em; }
+    .visual-caption small { font-size: .58rem; }
+    .forecast-float { top: 7%; left: auto; right: 6%; width: auto; max-width: 13rem; padding: 1.05rem 1.2rem; border: 1px solid rgba(255,255,255,.65); border-radius: .8rem; background: rgba(255,253,248,.93); box-shadow: 0 .8rem 2.5rem rgba(32,38,29,.12); transform: none; animation: note-bob 7s ease-in-out infinite; backdrop-filter: blur(12px); }
+    .forecast-float small { color: var(--blue); }
+    .forecast-float strong { color: var(--ink); font-family: var(--body); font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+    .forecast-float span { color: #68665e; font-size: .7rem; }
+    .hero-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .hero [data-motion="enter"] .hero-copy > div:first-child { animation: hero-copy-in .55s .06s var(--ease) both; }
+    .hero [data-motion="enter"] .hero-visual img { animation: hero-image-in .8s var(--ease) both; }
+    @keyframes hero-progress { to { transform: scaleX(1); } }
+    @keyframes hero-image-in { from { opacity: .55; transform: scale(1.06); } to { opacity: 1; transform: scale(1.015); } }
+    @keyframes hero-copy-in { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes note-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-.35rem); } }
+    @media (max-width:960px) {
+      .hero-slide { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); min-height: 40rem; }
+      .hero-copy { min-height: 40rem; }
+      .hero-visual { min-height: 40rem; }
+    }
+    @media (max-width:700px) {
+      .site-header { background: rgba(245,241,233,.97); }
+      .hero { margin: .7rem .7rem 0; border-radius: .85rem; }
+      .hero-slide { grid-template-columns: 1fr; min-height: 0; }
+      .hero-copy { order: 2; min-height: 0; gap: 0; padding: 2rem 1.35rem 1.15rem; }
+      .hero-copy > div:first-child { order: 1; }
+      .hero-title { max-width: 10ch; margin: 1.5rem 0 1rem; font-size: clamp(3.35rem,13.6vw,5.2rem); }
+      .hero-desc { max-width: 30rem; }
+      .hero-ctas { margin-top: 1.4rem; }
+      .hero-foot { order: 2; margin-top: 1.7rem; }
+      .hero-visual { order: 1; min-height: min(72vw,27rem); }
+      .forecast-float { top: 6%; right: 5%; max-width: 11rem; padding: .75rem .9rem; }
+      .forecast-float strong { font-size: .95rem; }
+      .visual-caption { left: 1.15rem; right: 1.15rem; bottom: 1rem; }
+      .hero-foot .scroll-cue { display: none; }
+      .hero-arrow, .hero-play { width: 2.25rem; height: 2.25rem; }
+      .hero-dot { width: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-dot.is-timing[aria-current="true"]::after { animation: none; transform: scaleX(1); }
+      .forecast-float { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -261,21 +340,37 @@
     <div class="nav-actions"><a class="search-link" href="#forecast">Find your routine</a><button class="bag-button" type="button" aria-label="Demo bag, 0 items"><span>Bag</span><span class="bag-count" aria-live="polite">0</span></button></div>
   </header>
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div>
-          <div class="hero-topline"><span class="line"></span> Everyday care, with a point of view</div>
-          <h1 class="hero-title" id="hero-title">Skin has a <em>forecast.</em> Meet it there.</h1>
-          <p class="hero-desc">A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.</p>
-          <div class="hero-ctas"><a class="button" href="#forecast">Find today's rhythm</a><a class="button button--outline" href="#formulas">Meet KINFIELD</a></div>
+    <section class="hero" id="top" aria-label="KINFIELD field notes">
+      <div class="hero-slide" id="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-motion="enter">
+        <div class="hero-copy">
+          <div class="hero-main">
+            <div class="hero-topline"><span class="line"></span><span id="hero-eyebrow">Everyday care, with a point of view</span></div>
+            <h1 class="hero-title" id="hero-title">Skin changes with the weather. <em>Your ritual can too.</em></h1>
+            <p class="hero-desc" id="hero-desc">A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.</p>
+            <div class="hero-ctas"><a class="button" id="hero-primary" href="#forecast">Find today's ritual</a><a class="button button--outline" id="hero-secondary" href="#formulas">Explore the formulas</a></div>
+          </div>
+          <div class="hero-foot">
+            <span class="hero-slide-label"><strong id="hero-count">01 / 03</strong><span id="hero-slide-caption">A little weather, a little care</span></span>
+            <div class="hero-controls" role="group" aria-label="Slideshow controls">
+              <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous story"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="hero-pagination" role="group" aria-label="Choose a story">
+                <button class="hero-dot is-timing" type="button" data-hero-to="0" aria-label="Show story 1: The weather, and your skin" aria-current="true"></button>
+                <button class="hero-dot" type="button" data-hero-to="1" aria-label="Show story 2: A gentle reset"></button>
+                <button class="hero-dot" type="button" data-hero-to="2" aria-label="Show story 3: A softer finish"></button>
+              </div>
+              <button class="hero-arrow" type="button" data-hero-next aria-label="Next story"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="hero-play" type="button" data-hero-toggle aria-label="Pause slideshow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </div>
+            <span class="scroll-cue">Explore the idea</span>
+          </div>
         </div>
-        <div class="hero-foot"><span><strong>01 / 04</strong> - Make room for change</span><span class="scroll-cue">Explore the idea</span></div>
+        <div class="hero-visual">
+          <img id="hero-image" src="https://images.unsplash.com/photo-1693004925174-d9e06209d0ee?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" width="1800" height="1200" alt="A woman gently applying cream to her cheek in soft natural light" fetchpriority="high">
+          <div class="forecast-float"><small id="hero-note-label">FIELD NOTE 01 � DRY AIR</small><strong id="hero-note-title">A softer layer, when you need it.</strong><span id="hero-note-copy">Care that moves with the day.</span></div>
+          <div class="visual-caption"><p id="hero-image-caption">Meet your skin in the moment.</p><small id="hero-image-credit">KINFIELD FIELD NOTE 01</small></div>
+        </div>
       </div>
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1569007889977-42e2392850d7?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" width="1800" height="1200" alt="Portrait of a woman with deep brown skin in natural outdoor light" fetchpriority="high">
-        <div class="forecast-float"><small>Today's note</small><strong>Change is good.</strong><span>So is keeping it simple.</span></div>
-        <div class="visual-caption"><p>Care that moves with you.</p><small>Field note no. 01</small></div>
-      </div>
+      <p class="hero-status" id="hero-status" aria-live="polite" aria-atomic="true"></p>
     </section>
 
     <section class="section forecast-section" id="forecast" aria-labelledby="forecast-title">
@@ -372,6 +467,115 @@
   </footer>
   <div class="toast" role="status" aria-live="polite"></div>
   <script>
+    const heroSlides = [
+      {
+        eyebrow:"Skin weather, in focus",
+        title:"Skin changes with the weather. <em>Your ritual can too.</em>",
+        desc:"A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.",
+        primary:"Find today's ritual", primaryHref:"#forecast", secondary:"Explore the formulas", secondaryHref:"#formulas",
+        image:"https://images.unsplash.com/photo-1693004925174-d9e06209d0ee?auto=format&fit=crop&w=1800&q=85",
+        alt:"A woman gently applying cream to her cheek in soft natural light",
+        noteLabel:"FIELD NOTE 01 � DRY AIR", noteTitle:"A softer layer, when you need it.", noteCopy:"Care that moves with the day.",
+        caption:"Meet your skin in the moment.", credit:"KINFIELD FIELD NOTE 01", surface:"#eee7dc"
+      },
+      {
+        eyebrow:"A reset, without the rush",
+        title:"A gentle start for <em>what's ahead.</em>",
+        desc:"Cloudwash clears the day away with a fresh, comfortable cleanse-then gets out of the way of the rest of your ritual.",
+        primary:"Meet Cloudwash", primaryHref:"#formulas", secondary:"Build a simple ritual", secondaryHref:"#ritual",
+        image:"https://images.unsplash.com/photo-1778373620793-a369943bf9b3?auto=format&fit=crop&w=1800&q=85",
+        alt:"Minimal skincare bottles arranged beside a plant in warm natural light",
+        noteLabel:"THE FIRST STEP � CLOUDWASH", noteTitle:"A clean slate, not a tight finish.", noteCopy:"Make room for the rest of your day.",
+        caption:"Start simple. Stay curious.", credit:"KINFIELD FIELD NOTE 02", surface:"#e7e4d5"
+      },
+      {
+        eyebrow:"Comfort for changing days",
+        title:"When the air turns, <em>keep comfort close.</em>",
+        desc:"Soft Shield is the considered last step: an easy layer for the moments your skin asks for a little more comfort.",
+        primary:"Meet Soft Shield", primaryHref:"#formulas", secondary:"Find your forecast", secondaryHref:"#forecast",
+        image:"https://images.unsplash.com/photo-1768254636839-9a2d2619c861?auto=format&fit=crop&w=1800&q=85",
+        alt:"A skincare serum bottle on a textured display with soft botanical shadows",
+        noteLabel:"THE LAST STEP � SOFT SHIELD", noteTitle:"A softer landing for skin.", noteCopy:"Comfort, at your own pace.",
+        caption:"Leave a little room to adapt.", credit:"KINFIELD FIELD NOTE 03", surface:"#e9dfd0"
+      }
+    ];
+    const hero = document.querySelector('.hero');
+    const heroSlide = document.querySelector('#hero-slide');
+    const heroTitle = document.querySelector('#hero-title');
+    const heroDesc = document.querySelector('#hero-desc');
+    const heroImage = document.querySelector('#hero-image');
+    const heroDots = [...document.querySelectorAll('[data-hero-to]')];
+    const heroStatus = document.querySelector('#hero-status');
+    const heroToggle = document.querySelector('[data-hero-toggle]');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let heroIndex = 0;
+    let heroTimer = 0;
+    let userPausedHero = motionPreference.matches;
+    let pointerOnHero = false;
+    let heroInView = true;
+    const updateHeroTimer = () => {
+      window.clearTimeout(heroTimer);
+      heroDots.forEach(dot => dot.classList.remove('is-timing'));
+      if (heroDots[heroIndex]) heroDots[heroIndex].classList.toggle('is-timing', !userPausedHero && !pointerOnHero && heroInView && document.visibilityState === 'visible');
+      if (userPausedHero || pointerOnHero || !heroInView || document.visibilityState !== 'visible') return;
+      heroTimer = window.setTimeout(() => showHeroSlide(heroIndex + 1), 7000);
+    };
+    const showHeroSlide = (index, announce = false) => {
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[heroIndex];
+      heroSlide.dataset.motion = '';
+      void heroSlide.offsetWidth;
+      heroSlide.dataset.motion = 'enter';
+      heroSlide.setAttribute('aria-label', `${heroIndex + 1} of ${heroSlides.length}`);
+      document.querySelector('#hero-eyebrow').textContent = slide.eyebrow;
+      heroTitle.innerHTML = slide.title;
+      heroDesc.textContent = slide.desc;
+      document.querySelector('#hero-primary').textContent = slide.primary;
+      document.querySelector('#hero-primary').href = slide.primaryHref;
+      document.querySelector('#hero-secondary').textContent = slide.secondary;
+      document.querySelector('#hero-secondary').href = slide.secondaryHref;
+      document.querySelector('#hero-count').textContent = `0${heroIndex + 1} / 0${heroSlides.length}`;
+      document.querySelector('#hero-slide-caption').textContent = ['The weather, and your skin','A gentle reset','A softer finish'][heroIndex];
+      heroImage.src = slide.image;
+      heroImage.alt = slide.alt;
+      document.querySelector('#hero-note-label').textContent = slide.noteLabel;
+      document.querySelector('#hero-note-title').textContent = slide.noteTitle;
+      document.querySelector('#hero-note-copy').textContent = slide.noteCopy;
+      document.querySelector('#hero-image-caption').textContent = slide.caption;
+      document.querySelector('#hero-image-credit').textContent = slide.credit;
+      heroSlide.querySelector('.hero-copy').style.backgroundColor = slide.surface;
+      heroDots.forEach((dot, dotIndex) => {
+        dot.setAttribute('aria-current', String(dotIndex === heroIndex));
+        dot.classList.remove('is-timing');
+      });
+      if (announce) heroStatus.textContent = `Story ${heroIndex + 1} of ${heroSlides.length}: ${slide.eyebrow}. ${slide.title.replace(/<[^>]*>/g, '')}`;
+      heroToggle.setAttribute('aria-label', userPausedHero ? 'Start slideshow' : 'Pause slideshow');
+      heroToggle.innerHTML = userPausedHero
+        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      updateHeroTimer();
+    };
+    document.querySelector('[data-hero-prev]').addEventListener('click', () => showHeroSlide(heroIndex - 1, true));
+    document.querySelector('[data-hero-next]').addEventListener('click', () => showHeroSlide(heroIndex + 1, true));
+    heroDots.forEach(dot => dot.addEventListener('click', () => showHeroSlide(Number(dot.dataset.heroTo), true)));
+    heroToggle.addEventListener('click', () => {
+      userPausedHero = !userPausedHero;
+      showHeroSlide(heroIndex, true);
+    });
+    hero.addEventListener('pointerenter', () => { pointerOnHero = true; updateHeroTimer(); });
+    hero.addEventListener('pointerleave', () => { pointerOnHero = false; updateHeroTimer(); });
+    hero.addEventListener('focusin', () => { userPausedHero = true; updateHeroTimer(); heroToggle.setAttribute('aria-label','Start slideshow'); });
+    hero.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') { event.preventDefault(); showHeroSlide(heroIndex + 1, true); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showHeroSlide(heroIndex - 1, true); }
+    });
+    document.addEventListener('visibilitychange', updateHeroTimer);
+    motionPreference.addEventListener?.('change', event => { if (event.matches) userPausedHero = true; updateHeroTimer(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => { heroInView = entries[0].isIntersecting; updateHeroTimer(); }, { threshold: .15 }).observe(hero);
+    }
+    updateHeroTimer();
+
     const forecastData = {
       dry: { note:"When the air feels dry", title:"Hold onto the soft.", copy:"Keep the routine light, then give your last step a little more comfort.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","Add a layer"],["STEP 03","Soft Shield Cream","Finish gently"]], symbol:"?", color:"#ff755a", num:"01" },
       humid: { note:"When the day feels humid", title:"Keep it easy-breezy.", copy:"Choose a light layer and leave a little space in the routine.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","One light layer"],["STEP 03","Daypart SPF","Step outside"]], symbol:"", color:"#2428fa", num:"02" },
