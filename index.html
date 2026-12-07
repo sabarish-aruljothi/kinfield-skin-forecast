@@ -248,6 +248,11 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
 
+    .announcement-divider { width: 1px; height: .8rem; background: currentColor; opacity: .42; }
+    .hero-foot { display: flex; justify-content: space-between; align-items: center; }
+    .hero-slide-label { display: flex; grid-column: auto; gap: .65rem; }
+    .hero-foot .scroll-cue { grid-column: auto; grid-row: auto; }
+
     /* KINFIELD's hero: a warm editorial carousel, not a generic promo banner. */
     .announcement { background: #e4e8db; color: var(--ink); }
     .site-header { background: rgba(245,241,233,.94); border-color: rgba(41,42,34,.12); }
@@ -330,7 +335,7 @@
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
-  <div class="announcement"><span class="sun" aria-hidden="true">?</span> Good skin days, in every kind of weather <span aria-hidden="true">�</span> Free shipping over $60</div>
+  <div class="announcement"><span>Good skin days, in every kind of weather</span><span class="announcement-divider" aria-hidden="true"></span><span>Free shipping over $60</span></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="KINFIELD home"><span class="brand-mark">kinfield</span><small>SKIN, IN ITS ELEMENT</small></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span class="menu-lines" aria-hidden="true"></span></button>
@@ -340,37 +345,26 @@
     <div class="nav-actions"><a class="search-link" href="#forecast">Find your routine</a><button class="bag-button" type="button" aria-label="Demo bag, 0 items"><span>Bag</span><span class="bag-count" aria-live="polite">0</span></button></div>
   </header>
   <main id="main">
-    <section class="hero" id="top" aria-label="KINFIELD field notes">
-      <div class="hero-slide" id="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-motion="enter">
+    <section class="hero" id="top" aria-label="KINFIELD field note">
+      <div class="hero-slide">
         <div class="hero-copy">
           <div class="hero-main">
-            <div class="hero-topline"><span class="line"></span><span id="hero-eyebrow">Everyday care, with a point of view</span></div>
-            <h1 class="hero-title" id="hero-title">Skin changes with the weather. <em>Your ritual can too.</em></h1>
-            <p class="hero-desc" id="hero-desc">A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.</p>
-            <div class="hero-ctas"><a class="button" id="hero-primary" href="#forecast">Find today's ritual</a><a class="button button--outline" id="hero-secondary" href="#formulas">Explore the formulas</a></div>
+            <div class="hero-topline"><span class="line"></span><span>Skin weather, in focus</span></div>
+            <h1 class="hero-title">Skin changes with the weather. <em>Your ritual can too.</em></h1>
+            <p class="hero-desc">A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.</p>
+            <div class="hero-ctas"><a class="button" href="#forecast">Find today's ritual</a><a class="button button--outline" href="#formulas">Explore the formulas</a></div>
           </div>
           <div class="hero-foot">
-            <span class="hero-slide-label"><strong id="hero-count">01 / 03</strong><span id="hero-slide-caption">A little weather, a little care</span></span>
-            <div class="hero-controls" role="group" aria-label="Slideshow controls">
-              <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous story"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <div class="hero-pagination" role="group" aria-label="Choose a story">
-                <button class="hero-dot is-timing" type="button" data-hero-to="0" aria-label="Show story 1: The weather, and your skin" aria-current="true"></button>
-                <button class="hero-dot" type="button" data-hero-to="1" aria-label="Show story 2: A gentle reset"></button>
-                <button class="hero-dot" type="button" data-hero-to="2" aria-label="Show story 3: A softer finish"></button>
-              </div>
-              <button class="hero-arrow" type="button" data-hero-next aria-label="Next story"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="hero-play" type="button" data-hero-toggle aria-label="Pause slideshow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-            </div>
+            <span class="hero-slide-label"><strong>01 / FIELD NOTE</strong><span>Skin, in its element</span></span>
             <span class="scroll-cue">Explore the idea</span>
           </div>
         </div>
         <div class="hero-visual">
           <img id="hero-image" src="https://images.unsplash.com/photo-1693004925174-d9e06209d0ee?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" width="1800" height="1200" alt="A woman gently applying cream to her cheek in soft natural light" fetchpriority="high">
-          <div class="forecast-float"><small id="hero-note-label">FIELD NOTE 01 � DRY AIR</small><strong id="hero-note-title">A softer layer, when you need it.</strong><span id="hero-note-copy">Care that moves with the day.</span></div>
-          <div class="visual-caption"><p id="hero-image-caption">Meet your skin in the moment.</p><small id="hero-image-credit">KINFIELD FIELD NOTE 01</small></div>
+          <div class="forecast-float"><small>FIELD NOTE 01 / DRY AIR</small><strong>A softer layer, when you need it.</strong><span>Care that moves with the day.</span></div>
+          <div class="visual-caption"><p>Meet your skin in the moment.</p><small>KINFIELD FIELD NOTE 01</small></div>
         </div>
       </div>
-      <p class="hero-status" id="hero-status" aria-live="polite" aria-atomic="true"></p>
     </section>
 
     <section class="section forecast-section" id="forecast" aria-labelledby="forecast-title">
@@ -467,115 +461,6 @@
   </footer>
   <div class="toast" role="status" aria-live="polite"></div>
   <script>
-    const heroSlides = [
-      {
-        eyebrow:"Skin weather, in focus",
-        title:"Skin changes with the weather. <em>Your ritual can too.</em>",
-        desc:"A small, considered set of skincare for days that never feel quite the same. Start with what's outside. Make a ritual that feels right inside.",
-        primary:"Find today's ritual", primaryHref:"#forecast", secondary:"Explore the formulas", secondaryHref:"#formulas",
-        image:"https://images.unsplash.com/photo-1693004925174-d9e06209d0ee?auto=format&fit=crop&w=1800&q=85",
-        alt:"A woman gently applying cream to her cheek in soft natural light",
-        noteLabel:"FIELD NOTE 01 � DRY AIR", noteTitle:"A softer layer, when you need it.", noteCopy:"Care that moves with the day.",
-        caption:"Meet your skin in the moment.", credit:"KINFIELD FIELD NOTE 01", surface:"#eee7dc"
-      },
-      {
-        eyebrow:"A reset, without the rush",
-        title:"A gentle start for <em>what's ahead.</em>",
-        desc:"Cloudwash clears the day away with a fresh, comfortable cleanse-then gets out of the way of the rest of your ritual.",
-        primary:"Meet Cloudwash", primaryHref:"#formulas", secondary:"Build a simple ritual", secondaryHref:"#ritual",
-        image:"https://images.unsplash.com/photo-1778373620793-a369943bf9b3?auto=format&fit=crop&w=1800&q=85",
-        alt:"Minimal skincare bottles arranged beside a plant in warm natural light",
-        noteLabel:"THE FIRST STEP � CLOUDWASH", noteTitle:"A clean slate, not a tight finish.", noteCopy:"Make room for the rest of your day.",
-        caption:"Start simple. Stay curious.", credit:"KINFIELD FIELD NOTE 02", surface:"#e7e4d5"
-      },
-      {
-        eyebrow:"Comfort for changing days",
-        title:"When the air turns, <em>keep comfort close.</em>",
-        desc:"Soft Shield is the considered last step: an easy layer for the moments your skin asks for a little more comfort.",
-        primary:"Meet Soft Shield", primaryHref:"#formulas", secondary:"Find your forecast", secondaryHref:"#forecast",
-        image:"https://images.unsplash.com/photo-1768254636839-9a2d2619c861?auto=format&fit=crop&w=1800&q=85",
-        alt:"A skincare serum bottle on a textured display with soft botanical shadows",
-        noteLabel:"THE LAST STEP � SOFT SHIELD", noteTitle:"A softer landing for skin.", noteCopy:"Comfort, at your own pace.",
-        caption:"Leave a little room to adapt.", credit:"KINFIELD FIELD NOTE 03", surface:"#e9dfd0"
-      }
-    ];
-    const hero = document.querySelector('.hero');
-    const heroSlide = document.querySelector('#hero-slide');
-    const heroTitle = document.querySelector('#hero-title');
-    const heroDesc = document.querySelector('#hero-desc');
-    const heroImage = document.querySelector('#hero-image');
-    const heroDots = [...document.querySelectorAll('[data-hero-to]')];
-    const heroStatus = document.querySelector('#hero-status');
-    const heroToggle = document.querySelector('[data-hero-toggle]');
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let heroIndex = 0;
-    let heroTimer = 0;
-    let userPausedHero = motionPreference.matches;
-    let pointerOnHero = false;
-    let heroInView = true;
-    const updateHeroTimer = () => {
-      window.clearTimeout(heroTimer);
-      heroDots.forEach(dot => dot.classList.remove('is-timing'));
-      if (heroDots[heroIndex]) heroDots[heroIndex].classList.toggle('is-timing', !userPausedHero && !pointerOnHero && heroInView && document.visibilityState === 'visible');
-      if (userPausedHero || pointerOnHero || !heroInView || document.visibilityState !== 'visible') return;
-      heroTimer = window.setTimeout(() => showHeroSlide(heroIndex + 1), 7000);
-    };
-    const showHeroSlide = (index, announce = false) => {
-      heroIndex = (index + heroSlides.length) % heroSlides.length;
-      const slide = heroSlides[heroIndex];
-      heroSlide.dataset.motion = '';
-      void heroSlide.offsetWidth;
-      heroSlide.dataset.motion = 'enter';
-      heroSlide.setAttribute('aria-label', `${heroIndex + 1} of ${heroSlides.length}`);
-      document.querySelector('#hero-eyebrow').textContent = slide.eyebrow;
-      heroTitle.innerHTML = slide.title;
-      heroDesc.textContent = slide.desc;
-      document.querySelector('#hero-primary').textContent = slide.primary;
-      document.querySelector('#hero-primary').href = slide.primaryHref;
-      document.querySelector('#hero-secondary').textContent = slide.secondary;
-      document.querySelector('#hero-secondary').href = slide.secondaryHref;
-      document.querySelector('#hero-count').textContent = `0${heroIndex + 1} / 0${heroSlides.length}`;
-      document.querySelector('#hero-slide-caption').textContent = ['The weather, and your skin','A gentle reset','A softer finish'][heroIndex];
-      heroImage.src = slide.image;
-      heroImage.alt = slide.alt;
-      document.querySelector('#hero-note-label').textContent = slide.noteLabel;
-      document.querySelector('#hero-note-title').textContent = slide.noteTitle;
-      document.querySelector('#hero-note-copy').textContent = slide.noteCopy;
-      document.querySelector('#hero-image-caption').textContent = slide.caption;
-      document.querySelector('#hero-image-credit').textContent = slide.credit;
-      heroSlide.querySelector('.hero-copy').style.backgroundColor = slide.surface;
-      heroDots.forEach((dot, dotIndex) => {
-        dot.setAttribute('aria-current', String(dotIndex === heroIndex));
-        dot.classList.remove('is-timing');
-      });
-      if (announce) heroStatus.textContent = `Story ${heroIndex + 1} of ${heroSlides.length}: ${slide.eyebrow}. ${slide.title.replace(/<[^>]*>/g, '')}`;
-      heroToggle.setAttribute('aria-label', userPausedHero ? 'Start slideshow' : 'Pause slideshow');
-      heroToggle.innerHTML = userPausedHero
-        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-      updateHeroTimer();
-    };
-    document.querySelector('[data-hero-prev]').addEventListener('click', () => showHeroSlide(heroIndex - 1, true));
-    document.querySelector('[data-hero-next]').addEventListener('click', () => showHeroSlide(heroIndex + 1, true));
-    heroDots.forEach(dot => dot.addEventListener('click', () => showHeroSlide(Number(dot.dataset.heroTo), true)));
-    heroToggle.addEventListener('click', () => {
-      userPausedHero = !userPausedHero;
-      showHeroSlide(heroIndex, true);
-    });
-    hero.addEventListener('pointerenter', () => { pointerOnHero = true; updateHeroTimer(); });
-    hero.addEventListener('pointerleave', () => { pointerOnHero = false; updateHeroTimer(); });
-    hero.addEventListener('focusin', () => { userPausedHero = true; updateHeroTimer(); heroToggle.setAttribute('aria-label','Start slideshow'); });
-    hero.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight') { event.preventDefault(); showHeroSlide(heroIndex + 1, true); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); showHeroSlide(heroIndex - 1, true); }
-    });
-    document.addEventListener('visibilitychange', updateHeroTimer);
-    motionPreference.addEventListener?.('change', event => { if (event.matches) userPausedHero = true; updateHeroTimer(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { heroInView = entries[0].isIntersecting; updateHeroTimer(); }, { threshold: .15 }).observe(hero);
-    }
-    updateHeroTimer();
-
     const forecastData = {
       dry: { note:"When the air feels dry", title:"Hold onto the soft.", copy:"Keep the routine light, then give your last step a little more comfort.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","Add a layer"],["STEP 03","Soft Shield Cream","Finish gently"]], symbol:"?", color:"#ff755a", num:"01" },
       humid: { note:"When the day feels humid", title:"Keep it easy-breezy.", copy:"Choose a light layer and leave a little space in the routine.", rows:[["STEP 01","Cloudwash Cleanser","Start fresh"],["STEP 02","Raincheck Serum","One light layer"],["STEP 03","Daypart SPF","Step outside"]], symbol:"", color:"#2428fa", num:"02" },
